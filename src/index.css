@@ -1,0 +1,279 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", sans-serif;
+  --font-serif: "Instrument Serif", serif;
+}
+
+@layer base {
+  :root {
+    font-family: "DM Sans", sans-serif;
+    color: #f2efe8;
+    background: #0b0d0e;
+    font-synthesis: none;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    background: #0b0d0e;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    outline: none;
+  }
+
+  button,
+  select {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 1px solid #d4ad76;
+    outline-offset: 5px;
+  }
+
+  ::selection {
+    color: #f2efe8;
+    background: #38382f;
+  }
+}
+
+.nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  content: "";
+  transform: scaleX(0);
+  transition: transform 300ms ease;
+}
+
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.site-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+.page-backdrop {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #0b0d0e;
+}
+
+.page-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  animation: backdrop-in 800ms ease both;
+}
+
+.page-backdrop::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(90deg, rgba(7, 10, 12, 0.6), rgba(7, 10, 12, 0.1)),
+    linear-gradient(0deg, rgba(7, 10, 12, 0.85), transparent 65%, rgba(7, 10, 12, 0.3));
+}
+
+.page-enquire .page-backdrop::after {
+  background: linear-gradient(90deg, rgba(7, 10, 12, 0.66), rgba(7, 10, 12, 0.83));
+}
+
+.page-about .page-backdrop::after {
+  background: linear-gradient(
+    90deg,
+    rgba(7, 10, 12, 0.24),
+    rgba(7, 10, 12, 0.87) 48%,
+    rgba(7, 10, 12, 0.94)
+  );
+}
+
+.home-grid {
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1023px) {
+  .page-about .page-backdrop::after {
+    background: linear-gradient(
+      0deg,
+      rgba(7, 10, 12, 0.94) 15%,
+      rgba(7, 10, 12, 0.65) 70%,
+      rgba(7, 10, 12, 0.4)
+    );
+  }
+
+  .page-home .page-backdrop img {
+    object-position: 65% center;
+  }
+}
+
+.work-theme {
+  position: relative;
+  min-height: 100vh;
+  isolation: isolate;
+  background: #111311;
+  color: #f2efe8;
+}
+
+.work-backdrop {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.work-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 80% center;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+
+.work-background.is-active {
+  opacity: 1;
+}
+
+/* Directional scrims preserve the image while protecting both text columns. */
+.work-backdrop::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(90deg, rgba(8, 11, 12, 0.63), rgba(8, 11, 12, 0.38) 55%, rgba(8, 11, 12, 0.23)),
+    linear-gradient(0deg, rgba(8, 11, 12, 0.85), transparent 45%, rgba(8, 11, 12, 0.35));
+}
+
+@keyframes pieceExit {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+}
+
+.piece-exit {
+  animation: pieceExit 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 1023px) {
+  .work-backdrop::after {
+    background: rgba(8, 11, 12, 0.26);
+  }
+}
+
+.piece-enter {
+  animation: piece-in 550ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes piece-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.piece-tab {
+  opacity: 0.52;
+  transition:
+    opacity 250ms ease,
+    padding 250ms ease;
+}
+
+.piece-tab:hover,
+.piece-tab.active {
+  padding-left: 8px;
+  opacity: 1;
+}
+
+.piece-tab.active span:nth-child(2) {
+  font-style: italic;
+}
+
+.play-button i {
+  font-style: normal;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 21px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.form-field > span {
+  color: #aaa99f;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+  width: 100%;
+  color: #f2efe8;
+  background: transparent;
+  font-family: "Instrument Serif", serif;
+  font-size: 22px;
+  resize: none;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: rgba(242, 239, 232, 0.32);
+}
+
+.form-field select {
+  color: rgba(242, 239, 232, 0.65);
+}
+
+.form-field option {
+  color: #f2efe8;
+  background: #151819;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
