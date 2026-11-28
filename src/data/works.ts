@@ -13,7 +13,7 @@ export const pieces: Piece[] = [
     arc: " →  → ",
     language: "Lyrical · rubato · close",
     image: "MenOnMission",
-    audio: "/audios/MenOnMission_Final.wav",
+    audio: "/audios/MenOnMission_Final.mp3",
   },
   {
     number: "2",
