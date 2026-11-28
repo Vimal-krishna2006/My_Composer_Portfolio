@@ -13,5 +13,5 @@ export interface Piece {
   /** Key in config/images.ts → workImages */
   image: string;
   /** Optional preview file (e.g. "/audio/letters-at-dusk.mp3"). Without it, playback is simulated. */
-  audio?: string;
+  audio: string;
 }

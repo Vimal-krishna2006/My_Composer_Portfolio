@@ -3,7 +3,7 @@ import type { Piece } from "../types";
 export const pieces: Piece[] = [
   {
     number: "01",
-    title: "On a Mission",
+    title: "Men on Mission",
     type: "Action",
     year: "Project I",
     duration: "00:00",
@@ -13,6 +13,7 @@ export const pieces: Piece[] = [
     arc: " →  → ",
     language: "Lyrical · rubato · close",
     image: "MenOnMission",
+    audio: "/audios/MenOnMission_Final.wav",
   },
   {
     number: "2",
@@ -26,6 +27,7 @@ export const pieces: Piece[] = [
     arc: "Heritage → sacrifice → destiny",
     language: "Ceremonial · timeless · vast",
     image: "WhereTwoTidesMeet",
+    audio:""
   },
   
   {
@@ -40,5 +42,6 @@ export const pieces: Piece[] = [
     arc: "Heritage → sacrifice → destiny",
     language: "Ceremonial · timeless · vast",
     image: "historical-epic",
+    audio:"" 
   },
 ];
